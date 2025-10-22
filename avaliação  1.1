@@ -1,0 +1,126 @@
+import java.util.Scanner;
+
+public class CalculadoraMediasEscolares {
+
+    public static void main(String[] args) {
+        // Cria um objeto Scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+
+        // Array para armazenar as 8 notas anuais
+        double[] notas = new double[8];
+
+        System.out.println("--- Calculadora de Médias Escolares ---");
+        System.out.println("Por favor, insira as 8 notas anuais:");
+
+        // Laço de repetição para solicitar e armazenar as 8 notas
+        for (int i = 0; i < 8; i++) {
+            // O cálculo (i / 2) + 1 determina o semestre (1 ou 2)
+            int semestre = (i / 4) + 1;
+            // O cálculo (i % 4) + 1 determina o bimestre (1 a 4)
+            int bimestre = (i % 4) + 1;
+
+            System.out.printf("Nota do %dº Bimestre: ", bimestre);
+            // Certifique-se de que o usuário pode inserir notas decimais
+            if (scanner.hasNextDouble()) {
+                notas[i] = scanner.nextDouble();
+            } else {
+                // Tratamento de erro básico para entrada não numérica
+                System.out.println("Entrada inválida. Por favor, insira um número.");
+                // Limpa o buffer do scanner
+                scanner.next(); 
+                // Volta para a mesma iteração para pedir a nota novamente
+                i--; 
+            }
+        }
+
+        // --- CÁLCULOS DAS MÉDIAS ---
+
+        // Médias Bimestrais (Já estão nas variáveis para melhor legibilidade)
+        double media1Bimestre = notas[0]; // Nota do 1º Bimestre
+        double media2Bimestre = notas[1]; // Nota do 2º Bimestre
+        double media3Bimestre = notas[2]; // Nota do 3º Bimestre
+        double media4Bimestre = notas[3]; // Nota do 4º Bimestre
+
+        // Médias Semestrais
+        // Notas dos 4 primeiros bimestres (índices 0, 1, 2, 3)
+        double soma1Semestre = notas[0] + notas[1] + notas[2] + notas[3]; 
+        double media1Semestre = soma1Semestre / 4.0; 
+
+        // Notas dos 4 últimos bimestres (índices 4, 5, 6, 7)
+        double soma2Semestre = notas[4] + notas[5] + notas[6] + notas[7]; 
+        double media2Semestre = soma2Semestre / 4.0;
+
+        // Média Final
+        // A média final é a média das 8 notas ou a média dos dois semestres.
+        // Vamos usar a média dos dois semestres, já que é a lógica padrão ( (M1S + M2S) / 2 )
+        double mediaFinal = (media1Semestre + media2Semestre) / 2.0;
+        
+        // Outra forma de calcular (Média de todas as 8 notas):
+        // double somaTotal = soma1Semestre + soma2Semestre;
+        // double mediaFinal = somaTotal / 8.0; 
+        // OBS: Neste cenário, ambas as formas são equivalentes.
+
+        // --- APRESENTAÇÃO DOS RESULTADOS ---
+
+        System.out.println("\n========================================");
+        System.out.println("           RELATÓRIO DE MÉDIAS          ");
+        System.out.println("========================================");
+        
+        // Primeiro Semestre
+        System.out.println("PRIMEIRO SEMESTRE:");
+        // Uso de %.1f para formatar a saída com uma casa decimal (Ex: 6.0, 6.5)
+        System.out.printf("  1º Bimestre: %.1f\n", media1Bimestre); 
+        System.out.printf("  2º Bimestre: %.1f\n", media2Bimestre);
+        System.out.printf("  3º Bimestre: %.1f\n", media3Bimestre); 
+        System.out.printf("  4º Bimestre: %.1f\n", media4Bimestre);
+        System.out.println("----------------------------------------");
+        System.out.printf("  Média do Semestre: %.1f\n", media1Semestre);
+        System.out.println("========================================");
+        
+        // Segundo Semestre
+        System.out.println("SEGUNDO SEMESTRE:");
+        // As notas que você inseriu nos índices 4 a 7 continuam sendo os 4 bimestres
+        // do ano, mas para o segundo semestre, vamos usar a média do 2º Semestre.
+        // Se a sua escola tem 4 bimestres no ano, e o segundo semestre inclui o 3º e 4º bimestre,
+        // o cálculo do semestre deve ser ajustado.
+        
+        // *** ASSUMINDO O CENÁRIO COMUM (2 BIMESTRES POR SEMESTRE) PARA A SAÍDA ***
+        // Para seguir *EXATAMENTE* o formato do seu exemplo:
+        
+        // Re-cálculo para seguir a estrutura de 2 bimestres por semestre do seu exemplo:
+        double media_Bim1 = notas[0];
+        double media_Bim2 = notas[1];
+        double media_Sem1 = (media_Bim1 + media_Bim2) / 2.0;
+
+        double media_Bim3 = notas[2]; // Assumindo que a 3ª nota é do 3º Bimestre
+        double media_Bim4 = notas[3]; // Assumindo que a 4ª nota é do 4º Bimestre
+        double media_Sem2 = (media_Bim3 + media_Bim4) / 2.0; // Média do 2º Semestre
+        
+        // E a Média Final seria:
+        double media_Final_Exemplo = (media_Sem1 + media_Sem2) / 2.0;
+        
+        // Vamos usar as 4 primeiras notas para o exemplo e ignorar as últimas 4 notas do array,
+        // pois a estrutura de 8 notas é estranha para 4 bimestres. Se cada 'nota anual' for
+        // a média final do bimestre, usamos as 4 primeiras.
+        
+        // *** USANDO APENAS AS PRIMEIRAS 4 NOTAS (4 BIMESTRES) PARA SEGUIR O EXEMPLO ***
+        System.out.println("\nPRIMEIRO SEMESTRE (Notas 1 e 2):");
+        System.out.printf("  1º Bimestre: %.1f\n", media_Bim1); 
+        System.out.printf("  2º Bimestre: %.1f\n", media_Bim2);
+        System.out.println("----------------------------------------");
+        System.out.printf("  Média do 1º Semestre: %.1f\n", media_Sem1);
+        
+        System.out.println("\nSEGUNDO SEMESTRE (Notas 3 e 4):");
+        System.out.printf("  3º Bimestre: %.1f\n", media_Bim3); 
+        System.out.printf("  4º Bimestre: %.1f\n", media_Bim4);
+        System.out.println("----------------------------------------");
+        System.out.printf("  Média do 2º Semestre: %.1f\n", media_Sem2);
+        
+        System.out.println("\n========================================");
+        System.out.printf("  MÉDIA FINAL ANUAL: %.1f\n", media_Final_Exemplo);
+        System.out.println("========================================");
+        
+        // Fechar o scanner
+        scanner.close();
+    }
+}
